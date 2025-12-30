@@ -1,0 +1,308 @@
+/* 🌸 Fancy Background */
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #fde7f3 0%, #e8eaf6 50%, #e8f5e9 100%);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 📱 Main App Card */
+.App {
+  width: 400px;
+  height: 600px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 26px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 🔰 Header */
+.header {
+  padding: 18px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.2);
+  color: #4a148c;
+  font-weight: 600;
+  font-size: 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* 💬 Chat Area */
+.chat-window {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 💭 Chat Bubble */
+.bubble {
+  max-width: 80%;
+  padding: 12px 15px;
+  border-radius: 18px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+  animation: fadeIn 0.3s ease;
+}
+
+.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #ce93d8, #ba68c8);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.bot {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.7);
+  color: #2e7d32;
+  border-bottom-left-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+/* 👤 Icon + Label */
+.icon-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  margin-bottom: 4px;
+  opacity: 0.75;
+  font-weight: 600;
+}
+
+/* 🖼️ Image Container */
+.image-container {
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* 🖼️ AI Image + Loader Background */
+.chat-image {
+  width: 100%;
+  max-width: 100%;
+  min-height: 220px;
+  border-radius: 14px;
+  margin-top: 8px;
+  display: block;
+  background-color: #1a1a2e;
+  border: 1px solid #2c2c54;
+
+  background-image: linear-gradient(
+    90deg,
+    #1a1a2e 25%,
+    #2c2c54 50%,
+    #1a1a2e 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+/* Stop shimmer after load */
+.chat-image[src] {
+  animation: none;
+  background-image: none;
+  background-color: transparent;
+}
+
+.image-caption {
+  font-size: 10px;
+  color: #777;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* 🌸 Typing / Thinking Loader (Light Pink Dots) */
+.typing-loader {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.typing-loader span {
+  width: 7px;
+  height: 7px;
+  background-color: #f48fb1;
+  border-radius: 50%;
+  animation: typingDots 1.3s infinite ease-in-out both;
+}
+
+.typing-loader span:nth-child(2) { animation-delay: 0.2s; }
+.typing-loader span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ⌨️ Input Area */
+.input-area {
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 20px;
+  border: none;
+  background: rgba(255, 255, 255, 0.7);
+  outline: none;
+  font-size: 0.9rem;
+  color: #4a148c;
+}
+
+button {
+  background: #6a1b9a;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background: #4a148c;
+}
+
+/* ✨ Animations */
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes typingDots {
+  0% { opacity: 0.2; transform: translateY(0); }
+  20% { opacity: 1; transform: translateY(-4px); }
+  40% { opacity: 0.2; transform: translateY(0); }
+  100% { opacity: 0.2; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 📱 Mobile Optimization */
+@media (max-width: 600px) {
+  body { align-items: flex-start; }
+
+  .App {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .bubble {
+    max-width: 85%;
+    font-size: 0.85rem;
+  }
+
+  .header {
+    padding: 12px;
+    font-size: 1.05rem;
+  }
+}
+.emoji-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.emoji-picker-container {
+  position: absolute;
+  bottom: 60px; /* Input bar se upar dikhane ke liye */
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  border-radius: 10px;
+}
+
+.emoji-btn {
+  background: transparent !important;
+  font-size: 1.5rem;
+  padding: 5px !important;
+  cursor: pointer;
+  border: none;
+  box-shadow: none !important;
+}
+
+.emoji-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Mobile responsive fix */
+@media (max-width: 600px) {
+  .emoji-picker-container {
+    left: -10px;
+    width: 250px;
+  }
+}
+
+/* Header styling update for theme toggle */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* 🌙 DARK MODE STYLES */
+.App.dark-mode {
+  background: rgba(20, 20, 20, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.dark-mode .header {
+  color: #e1bee7;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .bot {
+  background: rgba(45, 45, 45, 0.9);
+  color: #81c784; /* Softer green for dark mode */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode input {
+  background: rgba(50, 50, 50, 0.8);
+  color: #f3e5f5;
+}
+
+.dark-mode .input-area {
+  background: rgba(30, 30, 30, 0.4);
+}
+
+.dark-mode .emoji-button {
+  filter: brightness(1.5);
+}
+
+/* Emoji picker responsiveness */
+.emoji-picker-wrapper .EmojiPickerReact {
+  border-radius: 15px !important;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3) !important;
+}
